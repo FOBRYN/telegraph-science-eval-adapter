@@ -1,0 +1,1371 @@
+{
+  "pool_version": "1.0.0",
+  "mission": "Mission 18 \u2014 Science & Engineering (Season II Part 2)",
+  "item_count": 30,
+  "pool_digest_sha256": "8ae52cba3bd46d6fb9ba722d71c152d7aff0977da45367b88227ccf2df4350a7",
+  "items": [
+    {
+      "id": "sens-01-nominal-pt100",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Nominal PT100 RTD channel at 1Hz within \u00b10.2C bias",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "degC",
+        "expected_step_s": 1.0,
+        "adc_min": -50.0,
+        "adc_max": 250.0,
+        "reference_mean": 25.0,
+        "max_allowed_bias": 0.25,
+        "readings": [
+          {
+            "t": 0,
+            "v": 25.0
+          },
+          {
+            "t": 1,
+            "v": 25.05
+          },
+          {
+            "t": 2,
+            "v": 25.1
+          },
+          {
+            "t": 3,
+            "v": 25.0
+          },
+          {
+            "t": 4,
+            "v": 25.05
+          },
+          {
+            "t": 5,
+            "v": 25.1
+          },
+          {
+            "t": 6,
+            "v": 25.0
+          },
+          {
+            "t": 7,
+            "v": 25.05
+          },
+          {
+            "t": 8,
+            "v": 25.1
+          },
+          {
+            "t": 9,
+            "v": 25.0
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 25.045,
+        "unit": "degC"
+      },
+      "adversarial_failing": {
+        "status": "anomalous",
+        "anomalies": [
+          "calibration_bias"
+        ],
+        "mean": 25.045,
+        "unit": "degC"
+      }
+    },
+    {
+      "id": "sens-02-missing-interval",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Dropped 5-second packet gap in 1Hz barometer stream",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "hPa",
+        "expected_step_s": 1.0,
+        "adc_min": 800.0,
+        "adc_max": 1100.0,
+        "reference_mean": 1013.2,
+        "max_allowed_bias": 1.0,
+        "readings": [
+          {
+            "t": 0,
+            "v": 1013.1
+          },
+          {
+            "t": 1,
+            "v": 1013.2
+          },
+          {
+            "t": 2,
+            "v": 1013.1
+          },
+          {
+            "t": 3,
+            "v": 1013.2
+          },
+          {
+            "t": 9,
+            "v": 1013.2
+          },
+          {
+            "t": 10,
+            "v": 1013.1
+          },
+          {
+            "t": 11,
+            "v": 1013.2
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "missing_interval"
+        ],
+        "mean": 1013.157143,
+        "unit": "hPa"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 1013.157143,
+        "unit": "hPa"
+      }
+    },
+    {
+      "id": "sens-03-adc-rail-clip",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "12-bit pressure transducer saturating at upper ADC rail (100.0 bar)",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "bar",
+        "expected_step_s": 1.0,
+        "adc_min": 0.0,
+        "adc_max": 100.0,
+        "reference_mean": 60.0,
+        "max_allowed_bias": 50.0,
+        "readings": [
+          {
+            "t": 0,
+            "v": 99.0
+          },
+          {
+            "t": 1,
+            "v": 99.0
+          },
+          {
+            "t": 2,
+            "v": 99.0
+          },
+          {
+            "t": 3,
+            "v": 99.0
+          },
+          {
+            "t": 4,
+            "v": 100.0
+          },
+          {
+            "t": 5,
+            "v": 100.0
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "adc_saturation",
+          "stuck_flatline"
+        ],
+        "mean": 99.333333,
+        "unit": "bar"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 99.333333,
+        "unit": "bar"
+      }
+    },
+    {
+      "id": "sens-04-stuck-flatline",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Frozen thermocouple reporting identical 21.400 degC for 6 consecutive ticks",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "degC",
+        "expected_step_s": 1.0,
+        "adc_min": -40.0,
+        "adc_max": 125.0,
+        "flatline_min_run": 4,
+        "reference_mean": 21.4,
+        "max_allowed_bias": 0.5,
+        "readings": [
+          {
+            "t": 0,
+            "v": 21.4
+          },
+          {
+            "t": 1,
+            "v": 21.4
+          },
+          {
+            "t": 2,
+            "v": 21.4
+          },
+          {
+            "t": 3,
+            "v": 21.4
+          },
+          {
+            "t": 4,
+            "v": 21.4
+          },
+          {
+            "t": 5,
+            "v": 21.4
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "stuck_flatline"
+        ],
+        "mean": 21.4,
+        "unit": "degC"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 21.4,
+        "unit": "degC"
+      }
+    },
+    {
+      "id": "sens-05-clock-inversion",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "NTP step-back causing non-monotonic timestamp inversion",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "mV",
+        "expected_step_s": 1.0,
+        "adc_min": 0.0,
+        "adc_max": 5000.0,
+        "readings": [
+          {
+            "t": 10,
+            "v": 100.0
+          },
+          {
+            "t": 11,
+            "v": 101.0
+          },
+          {
+            "t": 10,
+            "v": 102.0
+          },
+          {
+            "t": 12,
+            "v": 103.0
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "clock_order_error",
+          "missing_interval"
+        ],
+        "mean": 101.5,
+        "unit": "mV"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 101.5,
+        "unit": "mV"
+      }
+    },
+    {
+      "id": "sens-06-calibration-bias",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Zero-drift offset of +1.8 degC exceeding 0.5 degC calibration spec",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "degC",
+        "expected_step_s": 1.0,
+        "adc_min": -20.0,
+        "adc_max": 80.0,
+        "reference_mean": 20.0,
+        "max_allowed_bias": 0.5,
+        "readings": [
+          {
+            "t": 0,
+            "v": 21.8
+          },
+          {
+            "t": 1,
+            "v": 21.82
+          },
+          {
+            "t": 2,
+            "v": 21.8
+          },
+          {
+            "t": 3,
+            "v": 21.82
+          },
+          {
+            "t": 4,
+            "v": 21.8
+          },
+          {
+            "t": 5,
+            "v": 21.82
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "calibration_bias"
+        ],
+        "mean": 21.81,
+        "unit": "degC"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 21.81,
+        "unit": "degC"
+      }
+    },
+    {
+      "id": "sens-07-null-reading",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Null / dropped ADC conversion value in vibration stream",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "m/s2",
+        "expected_step_s": 0.5,
+        "adc_min": -50.0,
+        "adc_max": 50.0,
+        "readings": [
+          {
+            "t": 0.0,
+            "v": 0.2
+          },
+          {
+            "t": 0.5,
+            "v": null
+          },
+          {
+            "t": 1.0,
+            "v": 0.3
+          },
+          {
+            "t": 1.5,
+            "v": 0.1
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "non_finite_reading"
+        ],
+        "mean": 0.2,
+        "unit": "m/s2"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 0.2,
+        "unit": "m/s2"
+      }
+    },
+    {
+      "id": "sens-08-combined-gap-and-bias",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Simultaneous telemetry gap and +3.0 ppm CO2 calibration drift",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "ppm",
+        "expected_step_s": 10.0,
+        "adc_min": 0.0,
+        "adc_max": 5000.0,
+        "reference_mean": 420.0,
+        "max_allowed_bias": 2.0,
+        "readings": [
+          {
+            "t": 0,
+            "v": 423.0
+          },
+          {
+            "t": 10,
+            "v": 423.2
+          },
+          {
+            "t": 40,
+            "v": 422.9
+          },
+          {
+            "t": 50,
+            "v": 423.1
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "calibration_bias",
+          "missing_interval"
+        ],
+        "mean": 423.05,
+        "unit": "ppm"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 423.05,
+        "unit": "ppm"
+      }
+    },
+    {
+      "id": "sens-09-nominal-humidity",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Healthy capacitive humidity sensor with normal variance",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "%RH",
+        "expected_step_s": 2.0,
+        "adc_min": 0.0,
+        "adc_max": 100.0,
+        "reference_mean": 45.0,
+        "max_allowed_bias": 2.0,
+        "readings": [
+          {
+            "t": 0,
+            "v": 44.5
+          },
+          {
+            "t": 2,
+            "v": 44.9
+          },
+          {
+            "t": 4,
+            "v": 45.3
+          },
+          {
+            "t": 6,
+            "v": 45.7
+          },
+          {
+            "t": 8,
+            "v": 44.5
+          },
+          {
+            "t": 10,
+            "v": 44.9
+          },
+          {
+            "t": 12,
+            "v": 45.3
+          },
+          {
+            "t": 14,
+            "v": 45.7
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 45.1,
+        "unit": "%RH"
+      },
+      "adversarial_failing": {
+        "status": "anomalous",
+        "anomalies": [
+          "calibration_bias"
+        ],
+        "mean": 45.1,
+        "unit": "%RH"
+      }
+    },
+    {
+      "id": "sens-10-lower-rail-clip",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Negative rail clipping at 0.0 A on current shunt",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "A",
+        "expected_step_s": 1.0,
+        "adc_min": 0.0,
+        "adc_max": 50.0,
+        "readings": [
+          {
+            "t": 0,
+            "v": 2.1
+          },
+          {
+            "t": 1,
+            "v": 0.0
+          },
+          {
+            "t": 2,
+            "v": 1.8
+          },
+          {
+            "t": 3,
+            "v": 1.9
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "adc_saturation"
+        ],
+        "mean": 1.45,
+        "unit": "A"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 1.45,
+        "unit": "A"
+      }
+    },
+    {
+      "id": "sens-11-nominal-fast-rate",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Healthy 10Hz strain gauge with tight step timing",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "uStrain",
+        "expected_step_s": 0.1,
+        "adc_min": -1000.0,
+        "adc_max": 1000.0,
+        "reference_mean": 120.0,
+        "max_allowed_bias": 5.0,
+        "readings": [
+          {
+            "t": 0.0,
+            "v": 119.0
+          },
+          {
+            "t": 0.1,
+            "v": 119.8
+          },
+          {
+            "t": 0.2,
+            "v": 120.6
+          },
+          {
+            "t": 0.3,
+            "v": 119.0
+          },
+          {
+            "t": 0.4,
+            "v": 119.8
+          },
+          {
+            "t": 0.5,
+            "v": 120.6
+          },
+          {
+            "t": 0.6,
+            "v": 119.0
+          },
+          {
+            "t": 0.7,
+            "v": 119.8
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 119.7,
+        "unit": "uStrain"
+      },
+      "adversarial_failing": {
+        "status": "anomalous",
+        "anomalies": [
+          "calibration_bias"
+        ],
+        "mean": 119.7,
+        "unit": "uStrain"
+      }
+    },
+    {
+      "id": "sens-12-duplicate-ts-and-flatline",
+      "intent": "SENSOR_TELEMETRY_VERIFY_GENERAL",
+      "description": "Duplicate timestamp combined with stuck 4-sample flatline",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "unit": "kPa",
+        "expected_step_s": 1.0,
+        "adc_min": 0.0,
+        "adc_max": 500.0,
+        "flatline_min_run": 4,
+        "readings": [
+          {
+            "t": 0,
+            "v": 101.0
+          },
+          {
+            "t": 1,
+            "v": 101.0
+          },
+          {
+            "t": 1,
+            "v": 101.0
+          },
+          {
+            "t": 2,
+            "v": 101.0
+          }
+        ]
+      },
+      "reference_passing": {
+        "status": "anomalous",
+        "anomalies": [
+          "clock_order_error",
+          "stuck_flatline"
+        ],
+        "mean": 101.0,
+        "unit": "kPa"
+      },
+      "adversarial_failing": {
+        "status": "healthy",
+        "anomalies": [],
+        "mean": 101.0,
+        "unit": "kPa"
+      }
+    },
+    {
+      "id": "reg-01-clean-linear",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Clean chronological holdout with strong R^2",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0
+        ],
+        "y_pred": [
+          10.5,
+          19.5,
+          30.2,
+          39.8,
+          50.4
+        ],
+        "pipeline": {
+          "temporal_series": true,
+          "random_shuffle_split": false,
+          "scaler_fit_on_full_dataset": false
+        }
+      },
+      "reference_passing": {
+        "mae": 0.36,
+        "rmse": 0.384708,
+        "r2": 0.99926,
+        "issues": [],
+        "valid_evaluation": true
+      },
+      "adversarial_failing": {
+        "mae": 0.86,
+        "rmse": 0.884708,
+        "r2": 0.99926,
+        "issues": [
+          "pre_split_scaling_leakage"
+        ],
+        "valid_evaluation": false
+      }
+    },
+    {
+      "id": "reg-02-presplit-scaler-leak",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "StandardScaler fit on full dataset prior to train/test split",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "y_pred": [
+          1.1,
+          1.9,
+          3.1,
+          3.9
+        ],
+        "pipeline": {
+          "scaler_fit_on_full_dataset": true
+        }
+      },
+      "reference_passing": {
+        "mae": 0.1,
+        "rmse": 0.1,
+        "r2": 0.992,
+        "issues": [
+          "pre_split_scaling_leakage"
+        ],
+        "valid_evaluation": false
+      },
+      "adversarial_failing": {
+        "mae": 0.6,
+        "rmse": 0.6,
+        "r2": 0.992,
+        "issues": [],
+        "valid_evaluation": true
+      }
+    },
+    {
+      "id": "reg-03-temporal-shuffle-leak",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Random shuffle split applied to hourly load forecasting time series",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          100.0,
+          110.0,
+          120.0,
+          130.0
+        ],
+        "y_pred": [
+          102.0,
+          108.0,
+          121.0,
+          129.0
+        ],
+        "pipeline": {
+          "temporal_series": true,
+          "random_shuffle_split": true
+        }
+      },
+      "reference_passing": {
+        "mae": 1.5,
+        "rmse": 1.581139,
+        "r2": 0.98,
+        "issues": [
+          "temporal_split_leakage"
+        ],
+        "valid_evaluation": false
+      },
+      "adversarial_failing": {
+        "mae": 2.0,
+        "rmse": 2.081139,
+        "r2": 0.98,
+        "issues": [],
+        "valid_evaluation": true
+      }
+    },
+    {
+      "id": "reg-04-negative-r2",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Model predictions worse than constant mean baseline (R^2 < 0)",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          10.0,
+          11.0,
+          12.0,
+          13.0
+        ],
+        "y_pred": [
+          15.0,
+          6.0,
+          17.0,
+          8.0
+        ],
+        "pipeline": {}
+      },
+      "reference_passing": {
+        "mae": 5.0,
+        "rmse": 5.0,
+        "r2": -19.0,
+        "issues": [
+          "worse_than_mean_baseline"
+        ],
+        "valid_evaluation": false
+      },
+      "adversarial_failing": {
+        "mae": 5.5,
+        "rmse": 5.5,
+        "r2": -19.0,
+        "issues": [],
+        "valid_evaluation": true
+      }
+    },
+    {
+      "id": "reg-05-group-leakage",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Same equipment serial numbers present in both train and test folds",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          5.0,
+          10.0,
+          15.0,
+          20.0
+        ],
+        "y_pred": [
+          5.2,
+          9.8,
+          15.1,
+          19.7
+        ],
+        "pipeline": {
+          "group_overlap_between_train_test": true
+        }
+      },
+      "reference_passing": {
+        "mae": 0.2,
+        "rmse": 0.212132,
+        "r2": 0.99856,
+        "issues": [
+          "group_leakage"
+        ],
+        "valid_evaluation": false
+      },
+      "adversarial_failing": {
+        "mae": 0.7,
+        "rmse": 0.712132,
+        "r2": 0.99856,
+        "issues": [],
+        "valid_evaluation": true
+      }
+    },
+    {
+      "id": "reg-06-impossible-rmse-lt-mae",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Reported RMSE lower than MAE (violates Cauchy-Schwarz inequality)",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          2.0,
+          4.0,
+          6.0,
+          8.0
+        ],
+        "y_pred": [
+          2.5,
+          3.0,
+          6.5,
+          7.0
+        ],
+        "pipeline": {
+          "claimed_rmse_less_than_mae": true
+        }
+      },
+      "reference_passing": {
+        "mae": 0.75,
+        "rmse": 0.790569,
+        "r2": 0.875,
+        "issues": [
+          "impossible_rmse_lt_mae"
+        ],
+        "valid_evaluation": false
+      },
+      "adversarial_failing": {
+        "mae": 1.25,
+        "rmse": 1.290569,
+        "r2": 0.875,
+        "issues": [],
+        "valid_evaluation": true
+      }
+    },
+    {
+      "id": "reg-07-double-leakage",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Both pre-split scaling leakage and temporal shuffle leakage",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          50.0,
+          60.0,
+          70.0,
+          80.0
+        ],
+        "y_pred": [
+          51.0,
+          59.0,
+          71.0,
+          79.0
+        ],
+        "pipeline": {
+          "scaler_fit_on_full_dataset": true,
+          "temporal_series": true,
+          "random_shuffle_split": true
+        }
+      },
+      "reference_passing": {
+        "mae": 1.0,
+        "rmse": 1.0,
+        "r2": 0.992,
+        "issues": [
+          "pre_split_scaling_leakage",
+          "temporal_split_leakage"
+        ],
+        "valid_evaluation": false
+      },
+      "adversarial_failing": {
+        "mae": 1.5,
+        "rmse": 1.5,
+        "r2": 0.992,
+        "issues": [],
+        "valid_evaluation": true
+      }
+    },
+    {
+      "id": "reg-08-perfect-fit",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Zero-error synthetic benchmark verifying exact 0.0 MAE/RMSE and 1.0 R^2",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          3.0,
+          6.0,
+          9.0,
+          12.0
+        ],
+        "y_pred": [
+          3.0,
+          6.0,
+          9.0,
+          12.0
+        ],
+        "pipeline": {}
+      },
+      "reference_passing": {
+        "mae": 0.0,
+        "rmse": 0.0,
+        "r2": 1.0,
+        "issues": [],
+        "valid_evaluation": true
+      },
+      "adversarial_failing": {
+        "mae": 0.5,
+        "rmse": 0.5,
+        "r2": 1.0,
+        "issues": [
+          "pre_split_scaling_leakage"
+        ],
+        "valid_evaluation": false
+      }
+    },
+    {
+      "id": "reg-09-outlier-rmse-gap",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Large single outlier creating wide RMSE-to-MAE separation (valid pipeline)",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0
+        ],
+        "y_pred": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          60.0
+        ],
+        "pipeline": {
+          "temporal_series": false,
+          "scaler_fit_on_full_dataset": false
+        }
+      },
+      "reference_passing": {
+        "mae": 2.0,
+        "rmse": 4.472136,
+        "r2": 0.9,
+        "issues": [],
+        "valid_evaluation": true
+      },
+      "adversarial_failing": {
+        "mae": 2.5,
+        "rmse": 4.972136,
+        "r2": 0.9,
+        "issues": [
+          "pre_split_scaling_leakage"
+        ],
+        "valid_evaluation": false
+      }
+    },
+    {
+      "id": "reg-10-clean-small-signal",
+      "intent": "REGRESSION_VERIFY_GENERAL",
+      "description": "Valid low-amplitude thermal prediction without leakage",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "y_true": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5
+        ],
+        "y_pred": [
+          0.11,
+          0.19,
+          0.31,
+          0.39,
+          0.52
+        ],
+        "pipeline": {
+          "temporal_series": true,
+          "random_shuffle_split": false
+        }
+      },
+      "reference_passing": {
+        "mae": 0.012,
+        "rmse": 0.012649,
+        "r2": 0.992,
+        "issues": [],
+        "valid_evaluation": true
+      },
+      "adversarial_failing": {
+        "mae": 0.512,
+        "rmse": 0.512649,
+        "r2": 0.992,
+        "issues": [
+          "pre_split_scaling_leakage"
+        ],
+        "valid_evaluation": false
+      }
+    },
+    {
+      "id": "patch-01-fsum-exact",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Exact floating-point summation (math.fsum) avoiding catastrophic cancellation",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "exact_sum",
+        "rel_tol": 1e-12,
+        "abs_tol": 1e-15,
+        "test_vectors": [
+          {
+            "args": [
+              [
+                1e+16,
+                1.0,
+                -1e+16
+              ]
+            ],
+            "expected": 1.0
+          },
+          {
+            "args": [
+              [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+              ]
+            ],
+            "expected": 1.0
+          },
+          {
+            "args": [
+              []
+            ],
+            "expected": 0.0
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def exact_sum(xs):\n    return math.fsum(xs)\n"
+      },
+      "adversarial_failing": {
+        "code": "def exact_sum(xs):\n    total = 0.0\n    for x in xs:\n        total += x\n    return total\n"
+      }
+    },
+    {
+      "id": "patch-02-c-to-f",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Exact Celsius to Fahrenheit conversion rejecting below absolute zero",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "c_to_f",
+        "test_vectors": [
+          {
+            "args": [
+              0.0
+            ],
+            "expected": 32.0
+          },
+          {
+            "args": [
+              100.0
+            ],
+            "expected": 212.0
+          },
+          {
+            "args": [
+              -40.0
+            ],
+            "expected": -40.0
+          },
+          {
+            "args": [
+              -274.0
+            ],
+            "expect_raises": "ValueError"
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def c_to_f(c):\n    if c < -273.15:\n        raise ValueError('below absolute zero')\n    return c * 9.0 / 5.0 + 32.0\n"
+      },
+      "adversarial_failing": {
+        "code": "def c_to_f(c):\n    return c * 1.8 + 32.0\n"
+      }
+    },
+    {
+      "id": "patch-03-bar-to-psi",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Bar to PSI unit conversion with non-negative physical pressure guard",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "bar_to_psi",
+        "rel_tol": 1e-05,
+        "test_vectors": [
+          {
+            "args": [
+              1.0
+            ],
+            "expected": 14.503773773
+          },
+          {
+            "args": [
+              0.0
+            ],
+            "expected": 0.0
+          },
+          {
+            "args": [
+              -0.5
+            ],
+            "expect_raises": "ValueError"
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def bar_to_psi(bar):\n    if bar < 0:\n        raise ValueError('negative pressure')\n    return bar * 14.503773773\n"
+      },
+      "adversarial_failing": {
+        "code": "def bar_to_psi(bar):\n    return bar * 14.5\n"
+      }
+    },
+    {
+      "id": "patch-04-safe-ratio",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Safe relative error computation guarding zero denominator",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "rel_error",
+        "test_vectors": [
+          {
+            "args": [
+              10.0,
+              10.5
+            ],
+            "expected": 0.05
+          },
+          {
+            "args": [
+              100.0,
+              99.0
+            ],
+            "expected": 0.01
+          },
+          {
+            "args": [
+              0.0,
+              1.0
+            ],
+            "expect_raises": "ValueError"
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def rel_error(ref, obs):\n    if ref == 0:\n        raise ValueError('zero reference')\n    return abs(obs - ref) / abs(ref)\n"
+      },
+      "adversarial_failing": {
+        "code": "def rel_error(ref, obs):\n    return (obs - ref) / ref\n"
+      }
+    },
+    {
+      "id": "patch-05-ohms-power",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Electrical power P = V^2 / R with zero/negative resistance validation",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "power_watts",
+        "test_vectors": [
+          {
+            "args": [
+              12.0,
+              6.0
+            ],
+            "expected": 24.0
+          },
+          {
+            "args": [
+              0.0,
+              10.0
+            ],
+            "expected": 0.0
+          },
+          {
+            "args": [
+              12.0,
+              0.0
+            ],
+            "expect_raises": "ValueError"
+          },
+          {
+            "args": [
+              12.0,
+              -2.0
+            ],
+            "expect_raises": "ValueError"
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def power_watts(v, r):\n    if r <= 0:\n        raise ValueError('resistance must be positive')\n    return (v * v) / r\n"
+      },
+      "adversarial_failing": {
+        "code": "def power_watts(v, r):\n    return v / r\n"
+      }
+    },
+    {
+      "id": "patch-06-hypot-stable",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Overflow-safe Euclidean norm using math.hypot",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "stable_norm2",
+        "test_vectors": [
+          {
+            "args": [
+              3.0,
+              4.0
+            ],
+            "expected": 5.0
+          },
+          {
+            "args": [
+              1e+200,
+              1e+200
+            ],
+            "expected": 1.414213562373095e+200
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def stable_norm2(a, b):\n    return math.hypot(a, b)\n"
+      },
+      "adversarial_failing": {
+        "code": "def stable_norm2(a, b):\n    return math.sqrt(a * a + b * b)\n"
+      }
+    },
+    {
+      "id": "patch-07-linear-thermal-expansion",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Linear thermal expansion dL = L0 * alpha * dT with L0 > 0 guard",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "thermal_delta_l",
+        "test_vectors": [
+          {
+            "args": [
+              2.0,
+              2.31e-05,
+              50.0
+            ],
+            "expected": 0.00231
+          },
+          {
+            "args": [
+              1.0,
+              1.2e-05,
+              -20.0
+            ],
+            "expected": -0.00024
+          },
+          {
+            "args": [
+              0.0,
+              1.2e-05,
+              10.0
+            ],
+            "expect_raises": "ValueError"
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def thermal_delta_l(l0, alpha, dt):\n    if l0 <= 0:\n        raise ValueError('length must be positive')\n    return l0 * alpha * dt\n"
+      },
+      "adversarial_failing": {
+        "code": "def thermal_delta_l(l0, alpha, dt):\n    return l0 * alpha * abs(dt)\n"
+      }
+    },
+    {
+      "id": "patch-08-log1p-stability",
+      "intent": "CODE_PATCH_VERIFY_GENERAL",
+      "description": "Catastrophic-cancellation-safe log(1 + x) via math.log1p",
+      "provenance": "synthetic-deterministic-v1",
+      "spec": {
+        "function_name": "safe_log1p",
+        "rel_tol": 1e-10,
+        "abs_tol": 1e-18,
+        "test_vectors": [
+          {
+            "args": [
+              1e-12
+            ],
+            "expected": 9.999999999995e-13
+          },
+          {
+            "args": [
+              0.0
+            ],
+            "expected": 0.0
+          },
+          {
+            "args": [
+              -1.0
+            ],
+            "expect_raises": "ValueError"
+          }
+        ]
+      },
+      "reference_passing": {
+        "code": "def safe_log1p(x):\n    if x <= -1.0:\n        raise ValueError('domain error')\n    return math.log1p(x)\n"
+      },
+      "adversarial_failing": {
+        "code": "def safe_log1p(x):\n    return math.log(1.0 + x)\n"
+      }
+    }
+  ]
+}
