@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegraph-defi-eval-adapter"
+version = "1.0.0"
+description = "Deterministic Evaluator Adapters and Evaluation Pool for Telegraph Season II Part 2 — Mission 14 (Web3 Native & DeFi)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
